@@ -1,0 +1,48 @@
+{
+  "name": "hotel-rate-comparator",
+  "version": "1.0.0",
+  "description": "Hotel rate comparison with durable Temporal workflows",
+  "scripts": {
+    "dev": "concurrently -k -n API,WORKER,WEB \"npm:dev:backend\" \"npm:dev:worker\" \"npm:dev:frontend\"",
+    "dev:backend": "node --import tsx backend/src/server.ts",
+    "dev:worker": "node --import tsx backend/src/worker.ts",
+    "dev:frontend": "vite frontend --host 127.0.0.1",
+    "temporal": "temporal server start-dev",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build frontend",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit.test.ts tests/api.test.ts",
+    "test:workflow": "vitest run tests/workflow.test.ts"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@temporalio/activity": "1.28.0",
+    "@temporalio/client": "1.28.0",
+    "@temporalio/worker": "1.28.0",
+    "@temporalio/workflow": "1.28.0",
+    "dotenv": "16.6.1",
+    "express": "5.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@temporalio/common": "1.28.0"
+  },
+  "devDependencies": {
+    "@temporalio/testing": "1.28.0",
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/supertest": "6.0.3",
+    "@vitejs/plugin-react": "4.7.0",
+    "concurrently": "9.2.5",
+    "supertest": "7.3.2",
+    "tsx": "4.23.18",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "3.2.7"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}
